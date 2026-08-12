@@ -1,0 +1,6 @@
+caller,callee,our_relations
+parcels._core.xgrid.get_cell_count_along_dim,parcels._sgrid.get_n_faces,
+parcels._datasets.structured.strategies.sgrid_dataset,parcels._sgrid._attach_sgrid_metadata,
+parcels._datasets.structured.strategies.sgrid_dataset,parcels._sgrid.get_n_faces,
+parcels.convert._maybe_rename_coords,parcels.convert._maybe_rename_coords.<RETURN>.cf.axes.items,
+parcels.convert._maybe_rename_coords,parcels.convert.copernicusmarine_to_sgrid.ds.cf.axes.items,

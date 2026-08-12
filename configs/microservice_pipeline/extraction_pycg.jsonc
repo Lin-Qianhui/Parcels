@@ -1,0 +1,68 @@
+{
+  // PyCG-only variant of extraction.jsonc, for:
+  //   microservice-pipeline/scripts/run_pycg.py
+  //
+  // Use this config *only* for the PyCG cross-check. Everything else
+  // (call-graph, data-access, infer-shared-containers) takes extraction.jsonc.
+  //
+  //   .pycg-venv/bin/python scripts/run_pycg.py \
+  //       --config <parcels>/configs/microservice_pipeline/extraction_pycg.jsonc \
+  //       -o <parcels>/artifacts/call_graph/pycg_call_graph.json
+  //
+  // WHY THIS FILE EXISTS
+  //
+  // run_pycg.py derives PyCG's --package as the *parent* of the first source
+  // root, because PyCG builds module names by stripping that prefix off each
+  // file path. extraction.jsonc names the root "src", so the parent is the
+  // repo root and PyCG would name every node `src.parcels.foo` while our
+  // nodes.csv says `parcels.foo`.
+  //
+  // Nothing errors when that happens. compare_call_graphs.py filters both
+  // graphs to the first-party namespaces read off nodes.csv (`parcels`), so
+  // every PyCG edge is discarded and the run reports both=0, pycg_only=0 --
+  // a silently empty comparison that looks like total disagreement.
+  //
+  // Spelling the root "src/parcels" makes the parent "src", so PyCG's names
+  // come out `parcels.foo` and the two graphs line up. The file scope is
+  // unchanged: src/ contains only the parcels package.
+  //
+  // The upstream fix is a --package override flag on run_pycg.py, which would
+  // make this file unnecessary. Until then, keep the source globs below in
+  // sync with extraction.jsonc -- if the two scopes drift, the comparison is
+  // invalid and `ours_edges_outside_scope` in summary.json goes above zero.
+
+  "project_root": "../..",
+
+  "source": {
+    // "src/parcels" rather than extraction.jsonc's "src". module_prefix adds
+    // back the package segment that the deeper root drops, so this config also
+    // produces correct module names if it is ever handed to the pipeline
+    // itself -- see path_to_module in call_graph/discovery.py.
+    "roots": [
+      {
+        "path": "src/parcels",
+        "module_prefix": "parcels",
+      }
+    ],
+
+    "package_prefixes": ["parcels"],
+    "entrypoints": [],
+
+    // Must match extraction.jsonc. run_pycg.py tests these globs against both
+    // the source-root-relative and project-root-relative spelling of each path.
+    "include_globs": ["**/*.py"],
+    "exclude_globs": [
+      "**/__pycache__/**",
+      "**/.venv/**",
+      "**/venv/**",
+    ],
+  },
+
+  // run_pycg.py never reads this block; PyCG's output path is set with -o.
+  // Kept so the file stays a valid extraction config rather than a fragment.
+  "call_graph": {
+    "include_external": false,
+    "outdir": "artifacts/call_graph",
+    "summary_packages": [],
+  },
+}

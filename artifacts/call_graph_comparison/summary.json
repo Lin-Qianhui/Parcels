@@ -1,0 +1,25 @@
+{
+  "first_party_prefixes": [
+    "parcels"
+  ],
+  "unclassified_relations": [],
+  "ours_call_edges": 580,
+  "ours_non_call_rows_dropped": 145,
+  "ours_edges_outside_scope": 0,
+  "pycg_edges_first_party": 462,
+  "pycg_edges_total": 10025,
+  "both": 457,
+  "ours_only": 123,
+  "ours_only_beyond_pycg": 92,
+  "ours_only_contested": 31,
+  "pycg_only": 5,
+  "jaccard": 0.7812,
+  "ours_only_by_relation": {
+    "property_getter": 87,
+    "constructor": 17,
+    "inferred_type": 14,
+    "dunder_getitem": 2,
+    "dunder_operator": 2,
+    "dunder_contains": 1
+  }
+}

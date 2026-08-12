@@ -1,0 +1,47 @@
+{
+  "emitted": {
+    "class_method": 6,
+    "constructor": 86,
+    "direct": 370,
+    "dunder_contains": 1,
+    "dunder_getitem": 10,
+    "dunder_operator": 3,
+    "import": 145,
+    "imported": 93,
+    "inferred_callable": 3,
+    "inferred_type": 47,
+    "property_getter": 151,
+    "self_method": 64,
+    "virtual_override": 10
+  },
+  "emitted_total": 989,
+  "dropped_unresolved": {
+    "attribute": 589,
+    "callable_value": 42,
+    "direct": 782,
+    "dunder_iter": 2,
+    "dunder_operator": 5,
+    "import": 219,
+    "imported": 1367,
+    "inferred_type": 1,
+    "self_method": 1
+  },
+  "dropped_unresolved_total": 3008,
+  "dropped_external": {},
+  "dropped_external_total": 0,
+  "dropped_no_caller": 0,
+  "unresolvable_calls": {
+    "call_result": 2,
+    "name": 42,
+    "subscript": 2
+  },
+  "unresolvable_calls_total": 46,
+  "site_fanout": {
+    "1": 640,
+    "2": 10,
+    "3": 5,
+    "4": 1
+  },
+  "resolved_sites": 656,
+  "mean_fanout": 1.0350609756097562
+}
